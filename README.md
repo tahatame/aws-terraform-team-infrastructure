@@ -14,7 +14,7 @@ This repository contains the complete, modular **Infrastructure as Code (IaC)** 
 - **Strict Least Privilege & IAM Separation:** The AWS Root account is locked with MFA and zero access keys. Engineers operate with Read-Only IAM permissions (`terraform plan` only), while the Team Leader reviews PRs and executes `terraform apply` / `terraform destroy`.
 - **Cost & State Guardrails:** AWS Budgets (Zero-Spend + Monthly alerts) and S3 remote state locking (`AES256` + Versioning) protect the environment.
 
-[docs/diagrams/01-project-overview-gitops.png]
+![Architecture Diagram](docs/diagrams/01-project-overview-gitops.png)
 
 
 
@@ -28,7 +28,7 @@ This repository contains the complete, modular **Infrastructure as Code (IaC)** 
 - **Isolated Database:** RDS MySQL 8.0 (`appdb`) in Private Subnets accepting port `3306` exclusively from `ec2-app-sg` (`security.tf`, `data.tf`).
 - **Live Verification:** SSM-to-MySQL query confirmed `appdb` connectivity in `0.005s` with zero SSH.
 
-[docs/diagrams/02-week1-core-foundation.png]
+![Architecture Diagram](docs/diagrams/02-week1-core-foundation.png)
 
 
 
@@ -38,7 +38,7 @@ This repository contains the complete, modular **Infrastructure as Code (IaC)** 
 - **Encryption in Transit & Secrets:** ACM TLS 1.3 RSA-2048 certificate (`acm.tf`), S3 `DenyInsecureTransport` HTTPS-only bucket policy, and AWS Secrets Manager auto-rotation (`data.tf`).
 - **Live Verification:** All 5 live encryption, KMS rotation, ACM `ISSUED`, and Secrets rotation checks passed.
 
-[docs/diagrams/03-week2-encryption-secrets.png]
+![Architecture Diagram](docs/diagrams/03-week2-encryption-secrets.png)
 
 
 
@@ -48,7 +48,7 @@ This repository contains the complete, modular **Infrastructure as Code (IaC)** 
 - **AWS PrivateLink (`endpoints.tf`):** Free S3 Gateway Endpoint plus KMS and Secrets Manager Interface Endpoints (Private DNS enabled on HTTPS `443`), keeping internal API traffic off the public internet.
 - **Live Verification:** Simulated SQLi, XSS, and 120-request flood tests returned `403 Forbidden` directly at the edge; all 3 VPC Endpoints verified `available`.
 
-[docs/diagrams/04-week3-edge-waf-privatelink.png]
+![Architecture Diagram](docs/diagrams/04-week3-edge-waf-privatelink.png)
 
 
 
@@ -58,7 +58,7 @@ This repository contains the complete, modular **Infrastructure as Code (IaC)** 
 - **Incident Response Containment (`ir_isolation.tf`):** Isolated EC2 (`i-04f1cc3ff8ccd7fe2`) with a 0-Ingress / 0-Egress Quarantine SG (`sg-010fc23faf5c183cb`) while preserving forensic evidence, then restored `ec2-app-sg` via `terraform apply` in `5s`.
 - **Amazon Macie DLP (`macie.tf`):** Guarded by `variable "enable_macie" { default = false }` to respect AWS Free Plan limits (`403 SubscriptionRequiredException`) while staying ready for paid accounts (`-var="enable_macie=true"`).
 
-[docs/diagrams/05-week4-monitoring-dlp-ir.png]
+![Architecture Diagram](docs/diagrams/05-week4-monitoring-dlp-ir.png)
 
 
 
@@ -68,7 +68,7 @@ This repository contains the complete, modular **Infrastructure as Code (IaC)** 
 
 Complete integrated production blueprint combining all four weeks (Edge WAF, TLS 1.3 ALB, 2-AZ Private Compute & RDS, PrivateLink Endpoints, Dual KMS CMKs, Athena Forensics, Macie IaC, and 5-second IR Recovery) into one reproducible Terraform stack aligned with **GDPR** and **PCI-DSS v4.0**.
 
-[docs/diagrams/06-final-complete-architecture.png]
+![Architecture Diagram](docs/diagrams/06-final-complete-architecture.png)
 
 
 
